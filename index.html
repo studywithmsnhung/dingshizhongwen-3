@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶石中文 - Capstone Chinese (HSK 7-9)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        zh: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: { 50: '#F5FCFB', 100: '#EAF8F5', 200: '#DCEEEA', 500: '#3BB29D', 600: '#2A9A86', 700: '#207C6B', 800: '#156052' },
+                        ink: { 50: '#F8F9FA', 100: '#F1F3F5', 200: '#E9ECEF', 400: '#CED4DA', 500: '#ADB5BD', 600: '#868E96', 700: '#495057', 900: '#212529' },
+                        surface: '#FCFDFD'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FCFDFD; color: #212529; overflow: hidden; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CED4DA; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ADB5BD; }
+
+        .text-content p {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #212529;
+            margin-bottom: 1.25rem;
+            text-indent: 2em;
+            text-align: justify;
+        }
+
+        ruby { ruby-align: center; ruby-position: over; }
+        rt {
+            font-family: 'Inter', sans-serif; font-size: 0.65rem; color: #2A9A86;
+            font-weight: 500; user-select: none; line-height: 1; opacity: 0; transition: opacity 0.3s;
+        }
+        .mode-learning rt { opacity: 1; }
+        .mode-reading ruby { ruby-position: under; }
+        .mode-reading rt { display: none; }
+
+        .highlight-word {
+            color: #2A9A86; font-weight: 600; border-bottom: 1px dashed #2A9A86;
+            cursor: pointer; padding-bottom: 2px; transition: all 0.2s;
+        }
+        .highlight-word:hover { background-color: #EAF8F5; }
+
+        .blur-reveal { transition: all 0.3s ease; }
+        .mode-review .blur-reveal:not(.revealed) {
+            color: transparent !important; text-shadow: 0 0 10px rgba(33, 37, 41, 0.4);
+            background-color: #EAF8F5; border-radius: 4px; cursor: pointer; user-select: none;
+        }
+        .mode-review .blur-reveal:not(.revealed):hover {
+            text-shadow: 0 0 6px rgba(33, 37, 41, 0.5); background-color: #DCEEEA;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- DATA SCHEMA FOR UNIT 3 ---
+        const database = {
+            courseMetadata: { title: "顶石中文 - Capstone Chinese", level: "HSK 7-9" },
+            units: [
+                {
+                    id: "u3", title: "第3单元 环保篇",
+                    lessons: [
+                        {
+                            id: "u3-l1", title: "课文一：碳排放的“蛋糕”怎么切？",
+                            sections: [
+                                {
+                                    id: "u3-l1-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 你了解碳排放吗？",
+                                        "2. 全球气候变暖真的有那么大危害吗？人类对此是否反应过度了？",
+                                        "3. 你认为全面禁止燃油车生产可行吗？"
+                                    ]
+                                },
+                                {
+                                    id: "u3-l1-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">碳排放的“蛋糕”怎么切？</h2>
+                                        <p>2009年12月7日，<ruby class='highlight-word' data-word='举世瞩目'>举世瞩目<rt>jǔshì-zhǔmù</rt></ruby>的联合国气候变化峰会在丹麦首都哥本哈根召开，来自192个国家和地区的代表参加了这次大会。国际社会希望在本次大会上<ruby class='highlight-word' data-word='商定'>商定<rt>shāngdìng</rt></ruby>下一步<ruby class='highlight-word' data-word='温室'>温室<rt>wēnshì</rt></ruby>气体<ruby class='highlight-word' data-word='减排'>减排<rt>jiǎnpái</rt></ruby>的方案，就2012到2020年全球<ruby class='highlight-word' data-word='应对'>应对<rt>yìngduì</rt></ruby>气候变化问题达成一项新协议。然而在<ruby class='highlight-word' data-word='历时'>历时<rt>lìshí</rt></ruby>近两周的会议中，参会人数已经远远超过了官方注册的一万五千人，会场内外<ruby class='highlight-word' data-word='硝烟四起'>硝烟四起<rt>xiāoyān sìqǐ</rt></ruby>，一片<ruby class='highlight-word' data-word='喧嚣'>喧嚣<rt>xuānxiāo</rt></ruby>，直到接近<ruby class='highlight-word' data-word='尾声'>尾声<rt>wěishēng</rt></ruby>代表们仍然没能达成<ruby class='highlight-word' data-word='共识'>共识<rt>gòngshí</rt></ruby>。</p>
+                                        <p class="font-bold">记者：这次哥本哈根给人的感觉一直是<ruby class='highlight-word' data-word='尖锐'>尖锐<rt>jiānruì</rt></ruby>激烈的<ruby class='highlight-word' data-word='争吵'>争吵<rt>zhēngchǎo</rt></ruby>，到底在吵什么？</p>
+                                        <p>丁仲礼：其实吵的问题很简单，就是今后不同的国家，还能<ruby class='highlight-word' data-word='排放'>排放<rt>páifàng</rt></ruby>多少<ruby class='highlight-word' data-word='二氧化碳'>二氧化碳<rt>èryǎnghuàtàn</rt></ruby>。</p>
+                                        <p class="font-bold">记者：这个排放多少，<ruby class='highlight-word' data-word='实质'>实质<rt>shízhì</rt></ruby>又是什么？</p>
+                                        <p>丁仲礼：简单一句话，就是说这个问题是和<ruby class='highlight-word' data-word='能源'>能源<rt>néngyuán</rt></ruby>问题联系在一起的，和发展问题是<ruby class='highlight-word' data-word='休戚相关'>休戚相关<rt>xiūqī-xiāngguān</rt></ruby>的，所以说争论半天就是我还能排放多少，我还能使用多少能源。</p>
+                                        <p class="font-bold">记者：您的意思就是这个排放就意味着未来的发展权？</p>
+                                        <p>丁仲礼：这个是肯定的。</p>
+                                        <p class="font-bold">记者：这个排放权对于普通国民又意味着什么？</p>
+                                        <p>丁仲礼：意味着生活的改善，意味着国家的发展，你的福利能不能进一步地增加，也意味着你有没有工作。</p>
+                                        <p class="font-bold">记者：您理解的公平是什么？</p>
+                                        <p>丁仲礼：人与人之间应该有个大致相等的排放空间。</p>
+                                        <p class="font-bold">记者：不过，这次的方案并没有对发展中国家提出要求，也没有要求你减多少，不是吗？</p>
+                                        <p>丁仲礼：它确实是没有对发展中国家减排<ruby class='highlight-word' data-word='设定'>设定<rt>shèdìng</rt></ruby>绝对量，但是它对发达国家设定了减排标准。中期，2020年有25%到40%的减排，到2050年要有80%到95%的减排。但是，它有一个总量，就是全世界二氧化碳的排放总量<ruby class='highlight-word' data-word='统统'>统统<rt>tǒngtǒng</rt></ruby>放在8000亿吨这个大盘子里。</p>
+                                        <p>丁仲礼：那么等于这个蛋糕的数量是确定下来了，也就是说，今后发达国家的<ruby class='highlight-word' data-word='人均'>人均<rt>rénjūn</rt></ruby>排放权是发展中国家的2.3倍。尽管减80%，一步一步往下减，但是发达国家<ruby class='highlight-word' data-word='基数'>基数<rt>jīshù</rt></ruby>大，是发展中国家的4.8倍。如果国际上对今后的排放进行严格的<ruby class='highlight-word' data-word='限定'>限定<rt>xiàndìng</rt></ruby>的话，那么二氧化碳的排放权就会变成一种非常<ruby class='highlight-word' data-word='稀缺'>稀缺<rt>xīquē</rt></ruby>的、<ruby class='highlight-word' data-word='不可多得'>不可多得<rt>bùkě-duōdé</rt></ruby>的商品。</p>
+                                        <p class="font-bold">记者：就是你想要排有可能……</p>
+                                        <p>丁仲礼：你不够排你就得买，前提是你承认二氧化碳排放<ruby class='highlight-word' data-word='配额'>配额<rt>pèi'é</rt></ruby>是一种稀缺商品。</p>
+                                        <p class="font-bold">记者：<ruby class='highlight-word' data-word='真金白银'>真金白银<rt>zhēnjīn-báiyín</rt></ruby>。</p>
+                                        <p>丁仲礼：那么这个8000亿吨分配的过程当中，多分一点，少分一点是多大的利益。</p>
+                                        <p class="font-bold">记者：它现在提出的一个概念，就是说我不管你是人均，还是说贫富，现在只以碳排放大国来算。</p>
+                                        <p>丁仲礼：根据G8的方案，27个发达国家取走的是多少蛋糕，取走的是44%。发达国家多少人口，11亿人口，<ruby class='highlight-word' data-word='余下'>余下<rt>yúxià</rt></ruby>的55亿人分56%的蛋糕，那么你说公平不公平？</p>
+                                        <p class="font-bold">记者：它这个方案本身就没有按人口计算。</p>
+                                        <p>丁仲礼：那你<ruby class='highlight-word' data-word='算账'>算账<rt>suànzhàng</rt></ruby>。假如告诉你，中国从2020年以后，每年花一万亿人民币去购买二氧化碳排放权，你会怎么想，是不是有失<ruby class='highlight-word' data-word='公允'>公允<rt>gōngyǔn</rt></ruby>？</p>
+                                        <p>换句话说，我对公平的理解，我把排放权视为发展权，视为基本人权，所以，人与人之间应该有个大致相等的排放空间。维护发展中国家的利益，<ruby class='highlight-word' data-word='保障'>保障<rt>bǎozhàng</rt></ruby>发展中国家的发展权利，<ruby class='highlight-word' data-word='落实'>落实<rt>luòshí</rt></ruby>联合国千年发展计划，这难道不是人类的利益吗？</p>
+                                        <p class="font-bold">记者：假如像您所说的，现在这个方案，发达国家又不接受的话，如果它就这么拖下去，这几年下去，会不会温室<ruby class='highlight-word' data-word='效应'>效应<rt>xiàoyìng</rt></ruby>导致的全球变暖的状况变得更糟糕了？</p>
+                                        <p>丁仲礼：我很乐观。我研究几亿年以来的环境气候<ruby class='highlight-word' data-word='演化'>演化<rt>yǎnhuà</rt></ruby>，这不是人类<ruby class='highlight-word' data-word='拯救'>拯救<rt>zhěngjiù</rt></ruby>地球的问题，是人类拯救自己的问题，跟拯救地球是没有关系的，地球用不着你拯救，地球比现在再高十几度的时候有的是，地球二氧化碳的<ruby class='highlight-word' data-word='浓度'>浓度<rt>nóngdù</rt></ruby>比现在高10倍的时候也有的是，地球不都是这么演化过来的？都好好的。</p>
+                                        <p class="font-bold">记者：<ruby class='highlight-word' data-word='毁灭'>毁灭<rt>huǐmiè</rt></ruby>的只是<ruby class='highlight-word' data-word='物种'>物种<rt>wùzhǒng</rt></ruby>？</p>
+                                        <p>丁仲礼：毁灭的只是物种，毁灭的是人类自己。所以是人类如何拯救人类，不是人类如何拯救地球。</p>
+                                        <p class="font-bold">记者：到底能不能拯救自己，最核心的东西，最终<ruby class='highlight-word' data-word='取决'>取决<rt>qǔjué</rt></ruby>于什么？</p>
+                                        <p>丁仲礼：取决于文化、文明。人类应对各种挑战的时候，人们有一种更具<ruby class='highlight-word' data-word='包容'>包容<rt>bāoróng</rt></ruby>性的、更有<ruby class='highlight-word' data-word='弹性'>弹性<rt>tánxìng</rt></ruby>的一种文明的产生，或者是我们现有文明有很好的发展。</p>
+                                    `
+                                },
+                                {
+                                    id: "u3-l1-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "商定", pinyin: "shāngdìng", type: "động từ", meaning_vi: "thương lượng quyết định", meaning_zh: "商量决定。", usage: "商定计划 (thương lượng quyết định kế hoạch).", nuance: "Trang trọng, dùng trong ngoại giao, họp bàn.", examples: [{ zh: "国际社会希望在本次大会上商定下一步温室气体减排的方案。", vi: "Cộng đồng quốc tế hy vọng tại đại hội lần này sẽ thương lượng quyết định được phương án giảm phát thải khí nhà kính tiếp theo.", py: "Guójì shèhuì xīwàng zài běncì dàhuì shàng shāngdìng xià yí bù wēnshì qìtǐ jiǎnpái de fāng'àn." }] },
+                                        { word: "减排", pinyin: "jiǎnpái", type: "động từ/danh từ", meaning_vi: "giảm phát thải", meaning_zh: "减少有害物质的排放量，特指减少二氧化碳的排放。", usage: "节能减排 (tiết kiệm năng lượng giảm phát thải).", nuance: "Thuật ngữ chuyên ngành môi trường.", examples: [{ zh: "它对发达国家设定了减排标准。", vi: "Nó đã thiết lập tiêu chuẩn giảm phát thải đối với các nước phát triển.", py: "Tā duì fādá guójiā shèdìng le jiǎnpái biāozhǔn." }] },
+                                        { word: "应对", pinyin: "yìngduì", type: "động từ", meaning_vi: "ứng phó, đối phó", meaning_zh: "采取措施、对策以应付出现的情况。", usage: "应对挑战 (ứng phó với thách thức), 应对危机 (đối phó khủng hoảng).", nuance: "Thể hiện sự chủ động đưa ra giải pháp.", examples: [{ zh: "人类应对各种挑战的时候，人们有一种更具包容性的文明产生。", vi: "Khi loài người ứng phó với các thách thức, sẽ nảy sinh một nền văn minh mang tính bao dung hơn.", py: "Rénlèi yìngduì gèzhǒng tiǎozhàn de shíhou, rénmen yǒu yì zhǒng gèng jù bāoróngxìng de wénmíng chǎnshēng." }] },
+                                        { word: "喧嚣", pinyin: "xuānxiāo", type: "tính từ", meaning_vi: "ồn ào, huyên náo", meaning_zh: "声音杂乱；不清净。", usage: "城市的喧嚣 (sự ồn ào của thành phố).", nuance: "Sắc thái không yên tĩnh, có phần hỗn loạn.", examples: [{ zh: "会场内外硝烟四起，一片喧嚣。", vi: "Trong và ngoài hội trường khói súng mịt mù, một cảnh huyên náo.", py: "Huìchǎng nèiwài xiāoyān sìqǐ, yí piàn xuānxiāo." }] },
+                                        { word: "尾声", pinyin: "wěishēng", type: "danh từ", meaning_vi: "phần cuối, hồi kết", meaning_zh: "事情发展的最后部分，结束部分，结尾。", usage: "接近尾声 (đến hồi kết).", nuance: "Cách nói hình tượng cho sự việc sắp kết thúc.", examples: [{ zh: "直到接近尾声代表们仍然没能达成共识。", vi: "Mãi cho đến lúc gần kết thúc, các đại biểu vẫn chưa thể đạt được nhận thức chung.", py: "Zhídào jiējìn wěishēng dàibiǎomen réngrán méinéng dáchéng gòngshí." }] },
+                                        { word: "共识", pinyin: "gòngshí", type: "danh từ", meaning_vi: "nhận thức chung, đồng thuận", meaning_zh: "共同的认识。", usage: "达成共识 (đạt được sự đồng thuận).", nuance: "Trang trọng, trong đàm phán.", examples: [{ zh: "经过多次讨论，双方达成了共识。", vi: "Trải qua nhiều lần thảo luận, hai bên đã đạt được nhận thức chung.", py: "Jīngguò duō cì tǎolùn, shuāngfāng dáchéng le gòngshí." }] },
+                                        { word: "实质", pinyin: "shízhì", type: "danh từ", meaning_vi: "thực chất, bản chất", meaning_zh: "本质。", usage: "问题的实质 (bản chất của vấn đề).", nuance: "Chỉ phần cốt lõi bên trong.", examples: [{ zh: "这个排放多少，实质又是什么？", vi: "Việc xả thải bao nhiêu này, thực chất lại là cái gì?", py: "Zhège páifàng duōshǎo, shízhì yòu shì shénme?" }] },
+                                        { word: "稀缺", pinyin: "xīquē", type: "tính từ", meaning_vi: "khan hiếm", meaning_zh: "缺乏，稀少。", usage: "稀缺资源 (tài nguyên khan hiếm).", nuance: "Thường dùng trong kinh tế học.", examples: [{ zh: "二氧化碳的排放权就会变成一种非常稀缺的商品。", vi: "Quyền xả thải carbon dioxide sẽ biến thành một loại hàng hóa vô cùng khan hiếm.", py: "Èryǎnghuàtàn de páifàngquán jiù huì biànchéng yì zhǒng fēicháng xīquē de shāngpǐn." }] },
+                                        { word: "公允", pinyin: "gōngyǔn", type: "tính từ", meaning_vi: "công bằng, thỏa đáng", meaning_zh: "公平恰当。", usage: "有失公允 (mất đi sự công bằng).", nuance: "Trang trọng, khách quan.", examples: [{ zh: "这是不是有失公允？", vi: "Như vậy có phải là mất đi sự công bằng thỏa đáng không?", py: "Zhè shì bú shì yǒushī gōngyǔn?" }] },
+                                        { word: "落实", pinyin: "luòshí", type: "động từ", meaning_vi: "thực hiện, áp dụng vào thực tế", meaning_zh: "使计划、措施、政策等得以实现。", usage: "落实计划 (thực hiện kế hoạch).", nuance: "Mang tính hành động cụ thể hóa.", examples: [{ zh: "落实联合国千年发展计划，难道不是人类的利益吗？", vi: "Thực hiện Kế hoạch Phát triển Thiên niên kỷ của Liên Hợp Quốc, lẽ nào không phải là lợi ích của nhân loại sao?", py: "Luòshí Liánhéguó qiānnián fāzhǎn jìhuà, nándào bú shì rénlèi de lìyì ma?" }] },
+                                        { word: "演化", pinyin: "yǎnhuà", type: "động từ", meaning_vi: "tiến hóa, diễn biến", meaning_zh: "发展变化（多指自然界的变化）。", usage: "自然演化 (sự tiến hóa của tự nhiên).", nuance: "Dùng cho sự thay đổi qua thời gian rất dài.", examples: [{ zh: "我研究几亿年以来的环境气候演化。", vi: "Tôi nghiên cứu sự tiến hóa của khí hậu môi trường từ vài trăm triệu năm trở lại đây.", py: "Wǒ yánjiū jǐ yì nián yǐlái de huánjìng qìhòu yǎnhuà." }] },
+                                        { word: "拯救", pinyin: "zhěngjiù", type: "động từ", meaning_vi: "cứu rỗi, giải cứu", meaning_zh: "帮助使脱离危难；援救。", usage: "拯救地球 (giải cứu trái đất), 拯救人类 (cứu rỗi nhân loại).", nuance: "Từ vựng có sắc thái vĩ mô, anh hùng.", examples: [{ zh: "这不是人类拯救地球的问题，是人类拯救自己的问题。", vi: "Đây không phải là vấn đề con người giải cứu trái đất, mà là con người tự giải cứu chính mình.", py: "Zhè bú shì rénlèi zhěngjiù dìqiú de wèntí, shì rénlèi zhěngjiù zìjǐ de wèntí." }] },
+                                        { word: "举世瞩目", pinyin: "jǔshì-zhǔmù", type: "thành ngữ", meaning_vi: "cả thế giới chú ý", meaning_zh: "全世界的人都注视着。", usage: "Làm định ngữ.", nuance: "Khen ngợi sự kiện có tầm ảnh hưởng lớn.", examples: [{ zh: "举世瞩目的联合国气候变化峰会在丹麦首都哥本哈根召开。", vi: "Hội nghị thượng đỉnh về biến đổi khí hậu của LHQ được cả thế giới chú ý đã khai mạc tại Copenhagen.", py: "Jǔshì-zhǔmù de Liánhéguó qìhòu biànhuà fēnghuì zài Dānmài shǒudū Gēběnhāgēn zhàokāi." }] },
+                                        { word: "硝烟四起", pinyin: "xiāoyān sìqǐ", type: "thành ngữ", meaning_vi: "khói súng mịt mù (không khí căng thẳng)", meaning_zh: "战争爆发或者爆发之前的那种紧张气氛。", usage: "Miêu tả cuộc tranh luận gay gắt.", nuance: "Nghĩa bóng, căng thẳng như chiến tranh.", examples: [{ zh: "会场内外硝烟四起，一片喧嚣。", vi: "Trong và ngoài hội trường khói súng mịt mù (tranh cãi nảy lửa), ồn ào huyên náo.", py: "Huìchǎng nèiwài xiāoyān sìqǐ, yí piàn xuānxiāo." }] },
+                                        { word: "休戚相关", pinyin: "xiūqī-xiāngguān", type: "thành ngữ", meaning_vi: "vui buồn có nhau, liên quan mật thiết", meaning_zh: "休：欢乐；戚：悲哀。忧喜、福祸彼此相关联。形容关系密切，利害相关。", usage: "A与B休戚相关.", nuance: "Gắn bó về lợi ích sống còn.", examples: [{ zh: "这个问题是和能源问题联系在一起的，和发展问题是休戚相关的。", vi: "Vấn đề này gắn liền với vấn đề năng lượng, và có quan hệ mật thiết lợi hại với vấn đề phát triển.", py: "Zhège wèntí shì hé néngyuán wèntí liánxì zài yìqǐ de, hé fāzhǎn wèntí shì xiūqī-xiāngguān de." }] },
+                                        { word: "不可多得", pinyin: "bùkě-duōdé", type: "thành ngữ", meaning_vi: "hiếm có khó tìm", meaning_zh: "形容非常稀少，很难得到（多指人才、稀有物品或机会）。", usage: "Làm định ngữ.", nuance: "Khen ngợi sự quý giá.", examples: [{ zh: "二氧化碳的排放权就会变成一种非常稀缺的、不可多得的商品。", vi: "Quyền xả thải carbon dioxide sẽ biến thành một loại hàng hóa khan hiếm và cực kỳ khó có được.", py: "Èryǎnghuàtàn de páifàngquán jiù huì biànchéng yì zhǒng fēicháng xīquē de, bùkě-duōdé de shāngpǐn." }] },
+                                        { word: "真金白银", pinyin: "zhēnjīn-báiyín", type: "thành ngữ", meaning_vi: "tiền tươi thóc thật (tiền thật)", meaning_zh: "地方方言、俗语，指真的贵重财物、钱款。", usage: "Chỉ giá trị thực tế bằng tiền.", nuance: "Đời thường, nhấn mạnh giá trị kinh tế.", examples: [{ zh: "排放指标需要用真金白银来购买。", vi: "Chỉ tiêu xả thải cần phải dùng tiền tươi thóc thật để mua.", py: "Páifàng zhǐbiāo xūyào yòng zhēnjīn-báiyín lái gòumǎi." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u3-l1-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "就……+V.", explanation: "Biểu thị đối tượng của động tác hoặc phạm vi của chủ đề (về việc gì đó).", examples: [{ zh: "国际社会希望在本次大会上，就2012到2020年全球应对气候变化问题达成一项新协议。", vi: "Cộng đồng quốc tế hy vọng tại đại hội lần này, sẽ đạt được hiệp định mới về vấn đề ứng phó biến đổi khí hậu toàn cầu từ 2012 đến 2020.", py: "Guójì shèhuì xīwàng zài běncì dàhuì shàng, jiù 2012 dào 2020 nián quánqiú yìngduì qìhòu biànhuà wèntí dáchéng yí xiàng xīn xiéyì." }] },
+                                        { structure: "简单一句话，……", explanation: "Nói một câu đơn giản là... Dùng để tóm tắt, nói thẳng vào trọng tâm cốt lõi của vấn đề.", examples: [{ zh: "简单一句话，就是说这个问题是和能源问题联系在一起的。", vi: "Nói một câu đơn giản, có nghĩa là vấn đề này gắn liền với vấn đề năng lượng.", py: "Jiǎndān yí jù huà, jiùshì shuō zhège wèntí shì hé néngyuán wèntí liánxì zài yìqǐ de." }] },
+                                        { structure: "进一步（地）……", explanation: "Làm gì đó thêm một bước nữa, sâu hơn nữa.", examples: [{ zh: "你的福利能不能进一步地增加，也意味着你有没有工作。", vi: "Phúc lợi của bạn có thể tăng thêm một bước nữa hay không, cũng có nghĩa là bạn có việc làm hay không.", py: "Nǐ de fúlì néng bu néng jìnyíbù de zēngjiā, yě yìwèizhe nǐ yǒu méi yǒu gōngzuò." }] },
+                                        { structure: "把……视为……", explanation: "Xem... như là... (thái độ đánh giá).", examples: [{ zh: "我把排放权视为发展权，视为基本人权。", vi: "Tôi xem quyền xả thải như là quyền phát triển, như là nhân quyền cơ bản.", py: "Wǒ bǎ páifàngquán shìwéi fāzhǎnquán, shìwéi jīběn rénquán." }] },
+                                        { structure: "取决于……", explanation: "Quyết định bởi..., phụ thuộc vào... (chỉ điều kiện cốt lõi).", examples: [{ zh: "到底能不能拯救自己，最核心的东西，最终取决于什么？", vi: "Rốt cuộc có thể tự cứu lấy chính mình hay không, thứ cốt lõi nhất, cuối cùng phụ thuộc vào cái gì?", py: "Dàodǐ néng bu néng zhěngjiù zìjǐ, zuì héxīn de dōngxi, zuìzhōng qǔjué yú shénme?" }] }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "u3-l2", title: "课文二：“随手扔”还是“随手分”，你“拎得清”吗？",
+                            sections: [
+                                {
+                                    id: "u3-l2-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 在你们国家，家庭生活的垃圾是如何处理的？",
+                                        "2. 政府主导垃圾分类进入“强制时代”是否符合大多数人的意愿？",
+                                        "3. 垃圾分类处理政策实施有哪些困难？"
+                                    ]
+                                },
+                                {
+                                    id: "u3-l2-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">“随手扔”还是“随手分”，你“拎得清”吗？</h2>
+                                        <p class="text-ink-600 text-sm mb-6 text-center italic">对话人：何鼎鼎 本报评论员 / 朱珉迕 解放日报评论员</p>
+                                        <p>何鼎鼎：2019年7月1日，《上海市生活垃圾管理<ruby class='highlight-word' data-word='条例'>条例<rt>tiáolì</rt></ruby>》（以下简称《条例》）正式实施，对垃圾分类提出明确要求，“垃圾分类”一时间成了<ruby class='highlight-word' data-word='热词'>热词<rt>rècí</rt></ruby>和技术活。将<ruby class='highlight-word' data-word='废弃物'>废弃物<rt>fèiqìwù</rt></ruby>胡乱丢进垃圾桶，一扔了之的生活情景成了历史。“湿纸巾再湿也是干垃圾，干香菇再干也是湿垃圾”，“猪吃了会死的是有害垃圾，可以卖钱买猪的是可回收垃圾”，上海人用<ruby class='highlight-word' data-word='吐槽'>吐槽<rt>tùcáo</rt></ruby>的方式学习和传播着分类知识，认真的样子让全国人民不得不点赞。曾经“拎得清”是上海话里对“明事理、知分寸”的<ruby class='highlight-word' data-word='褒奖'>褒奖<rt>bāojiǎng</rt></ruby>，现在也成了上海人出门倒垃圾前的自我<ruby class='highlight-word' data-word='拷问'>拷问<rt>kǎowèn</rt></ruby>。可玩笑归玩笑，垃圾分类对垃圾减量与绿色发展不是小事儿，但对大多数中国人而言是新鲜事儿，也是“麻烦事儿”，“不就是扔个垃圾嘛，<ruby class='highlight-word' data-word='区区'>区区<rt>qūqū</rt></ruby>小事何必那么<ruby class='highlight-word' data-word='较真'>较真<rt>jiào//zhēn</rt></ruby>？”如何让普通百姓接受并<ruby class='highlight-word' data-word='践行'>践行<rt>jiànxíng</rt></ruby>这一全新的环保方式呢？很多城市想到上海，这样一项公共政策他们是如何实现平稳开局的？</p>
+                                        <p>朱珉迕：从十九年前率先试水，到如今立法<ruby class='highlight-word' data-word='强制'>强制<rt>qiángzhì</rt></ruby>执行，上海的垃圾分类并非<ruby class='highlight-word' data-word='一蹴而就'>一蹴而就<rt>yícù'érjiù</rt></ruby>，而是不断<ruby class='highlight-word' data-word='试错'>试错<rt>shìcuò</rt></ruby>和创新的过程。《条例》正式推行是在今年，但上海人垃圾分类<ruby class='highlight-word' data-word='理念'>理念<rt>lǐniàn</rt></ruby>的输入已开展多年，基层的大量试点、广泛的社会动员为最终的政策推行做好了<ruby class='highlight-word' data-word='铺垫'>铺垫<rt>pūdiàn</rt></ruby>。同时，更多人切身感受到“垃圾围城”的风险，这加速了垃圾分类理念的被认同。</p>
+                                        <p>何鼎鼎：有人说，政策制定与推行需要<ruby class='highlight-word' data-word='刚柔并济'>刚柔并济<rt>gāngróu-bìngjì</rt></ruby>。柔呢，就是政策形成过程要有吸收接纳，也要<ruby class='highlight-word' data-word='循序渐进'>循序渐进<rt>xúnxù-jiànjìn</rt></ruby>，给公众留出适应时间；刚呢，就是推进过程中要<ruby class='highlight-word' data-word='一鼓作气'>一鼓作气<rt>yìgǔ-zuòqì</rt></ruby>、<ruby class='highlight-word' data-word='果断'>果断<rt>guǒduàn</rt></ruby>坚决，不能在反复、犹疑中消磨公众参与的热情。上海的垃圾分类政策是如何平衡两者的？</p>
+                                        <p>朱珉迕：对，立法首先划出一道红线，立法的过程本身就是<ruby class='highlight-word' data-word='酝酿'>酝酿<rt>yùnniàng</rt></ruby>探讨、形成共识的过程。早在几十年前，德国、日本、英国、澳大利亚等国家就开始了垃圾分类的持久战。经过长达半个世纪的<ruby class='highlight-word' data-word='磨合'>磨合<rt>móhé</rt></ruby>，目前有些做法已经比较成熟并取得了良好效果。<ruby class='highlight-word' data-word='纵观'>纵观<rt>zòngguān</rt></ruby>历史，我国也曾多次制定垃圾分类的相关规定，可对垃圾分类的标准和具体做法、相应的奖惩措施没有落实<ruby class='highlight-word' data-word='到位'>到位<rt>dàowèi</rt></ruby>，以致工作推进十分缓慢，其关键在于法律体系不健全，而上海在立法方面走在了前边，<ruby class='highlight-word' data-word='填补'>填补<rt>tiánbǔ</rt></ruby>了空白，为其他城市提供了可以<ruby class='highlight-word' data-word='借鉴'>借鉴<rt>jièjiàn</rt></ruby>的宝贵经验。</p>
+                                        <p>与此同时，上海相关部门的管理者也提出不能“<ruby class='highlight-word' data-word='一刀切'>一刀切<rt>yìdāoqiē</rt></ruby>”，既要严格执行硬性约束，也要充分考虑居民需求，政府和相关部门还是要保持足够的耐心，要包容百姓的难处，要<ruby class='highlight-word' data-word='坚持不懈'>坚持不懈<rt>jiānchí-búxiè</rt></ruby>地引导。在执行中转换<ruby class='highlight-word' data-word='思路'>思路<rt>sīlù</rt></ruby>，比如中小学将垃圾分类作为“开学第一课”，在家庭内部形成孩子监督家长的良好<ruby class='highlight-word' data-word='氛围'>氛围<rt>fēnwéi</rt></ruby>，就能让一项政策真正<ruby class='highlight-word' data-word='扎根'>扎根<rt>zhā//gēn</rt></ruby>下来。</p>
+                                        <p>何鼎鼎：那现在人们还有两个集中关心的问题。第一个，前端分类的士气已鼓足了，后端处理的工作能否及时跟上？第二个，前期新奇引发的热议终究会过去，垃圾分类如何从时尚走向日常？</p>
+                                        <p>朱珉迕：前端最重要的是法律刚性执行，立好规矩、养成习惯、<ruby class='highlight-word' data-word='树立'>树立<rt>shùlì</rt></ruby>风气；后端处理最重要的是避免“前端分类后端混运”现象的发生，投放、收集、运输、处理等一环扣一环，需要协力推进，确保公共治理的<ruby class='highlight-word' data-word='公信力'>公信力<rt>gōngxìnlì</rt></ruby>。也要更开放包容地调动社会力量参与其中，许多公共事务都是如此，短期行动容易，长效推进不易。我们要形成真正的“长效机制”，也只有这样，一时兴起的“兴奋劲”才会内化为持久的习惯。</p>
+                                        <p>垃圾分类是新问卷，也是新课题。好习惯的养成不可能<ruby class='highlight-word' data-word='毕其功于一役'>毕其功于一役<rt>bì qí gōng yú yí yì</rt></ruby>，生活垃圾分类要取得明显成效，需要几十年甚至几代人的坚持与努力。只有全民共同参与，发挥草根智慧，变“随手扔”为“随手分”，才有生态文明的可持续进步。</p>
+                                    `
+                                },
+                                {
+                                    id: "u3-l2-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "废弃物", pinyin: "fèiqìwù", type: "danh từ", meaning_vi: "vật phế thải, rác thải", meaning_zh: "指人类生存和发展过程中产生的，没有继续保存和利用价值的物质。", usage: "Thường dùng trong ngôn ngữ hành chính, môi trường.", nuance: "Trang trọng hơn từ 垃圾 (rác).", examples: [{ zh: "将废弃物胡乱丢进垃圾桶，一扔了之的生活情景成了历史。", vi: "Cảnh tượng vứt vật phế thải bừa bãi vào thùng rác, ném xong là xong đã trở thành lịch sử.", py: "Jiāng fèiqìwù húluàn diū jìn lājītǒng, yì rēng liǎozhī de shēnghuó qíngjǐng chéng le lìshǐ." }] },
+                                        { word: "吐槽", pinyin: "tùcáo", type: "động từ", meaning_vi: "châm biếm, bóc phốt (cà khịa)", meaning_zh: "发出带有调侃意味的感慨或疑问。", usage: "Từ lóng mạng xã hội.", nuance: "Hài hước, phàn nàn nhưng không mang ác ý quá nặng.", examples: [{ zh: "上海人用吐槽的方式学习和传播着分类知识。", vi: "Người Thượng Hải dùng cách 'cà khịa' để học và truyền bá kiến thức phân loại.", py: "Shànghǎirén yòng tùcáo de fāngshì xuéxí hé chuánbō zhe fēnxiǎng zhīshi." }] },
+                                        { word: "较真", pinyin: "jiào//zhēn", type: "tính/động từ", meaning_vi: "chấp nhặt, quá nghiêm túc", meaning_zh: "认真、太当回事儿。", usage: "区区小事何必那么较真？ (việc nhỏ thế hà tất phải chấp nhặt).", nuance: "Đôi khi mang ý tiêu cực nếu quá bảo thủ.", examples: [{ zh: "不就是扔个垃圾嘛，区区小事何必那么较真？", vi: "Chẳng phải chỉ là vứt rác thôi sao, việc cỏn con hà tất phải quá nghiêm túc chấp nhặt thế?", py: "Bú jiùshì rēng gè lājī ma, qūqū xiǎoshì hébì nàme jiàozhēn?" }] },
+                                        { word: "践行", pinyin: "jiànxíng", type: "động từ", meaning_vi: "thực hành, làm theo", meaning_zh: "实践。", usage: "践行诺言 (thực hành lời hứa), 践行理念 (thực hành lý niệm).", nuance: "Trang trọng, biến ý tưởng thành hành động.", examples: [{ zh: "如何让普通百姓接受并践行这一全新的环保方式呢？", vi: "Làm thế nào để dân thường chấp nhận và thực hành phương thức bảo vệ môi trường hoàn toàn mới này?", py: "Rúhé ràng pǔtōng bǎixìng jiēshòu bìng jiànxíng zhè yí quánxīn de huánbǎo fāngshì ne?" }] },
+                                        { word: "强制", pinyin: "qiángzhì", type: "động từ", meaning_vi: "cưỡng chế, bắt buộc", meaning_zh: "强迫；迫使。", usage: "强制执行 (cưỡng chế thi hành).", nuance: "Áp đặt bằng pháp luật/quyền lực.", examples: [{ zh: "到如今立法强制执行，上海的垃圾分类并非一蹴而就。", vi: "Đến nay lập pháp cưỡng chế thi hành, việc phân loại rác của Thượng Hải không phải là một bước thành công ngay.", py: "Dào rújīn lìfǎ qiángzhì zhíxíng, Shànghǎi de lājī fēnxiǎng bìngfēi yícù'érjiù." }] },
+                                        { word: "理念", pinyin: "lǐniàn", type: "danh từ", meaning_vi: "lý niệm, quan niệm", meaning_zh: "思想；观念。", usage: "环保理念 (quan niệm bảo vệ môi trường).", nuance: "Mang tính hệ thống triết lý, giá trị cốt lõi.", examples: [{ zh: "上海人垃圾分类理念的输入已开展多年。", vi: "Việc truyền đạt quan niệm phân loại rác cho người Thượng Hải đã được triển khai nhiều năm.", py: "Shànghǎirén lājī fēnxiǎng lǐniàn de shūrù yǐ kāizhǎn duō nián." }] },
+                                        { word: "果断", pinyin: "guǒduàn", type: "tính từ", meaning_vi: "quả đoán, quyết đoán", meaning_zh: "不犹豫。", usage: "态度果断 (thái độ quyết đoán).", nuance: "Tích cực, mạnh mẽ đưa ra quyết định.", examples: [{ zh: "刚呢，就是推进过程中要一鼓作气、果断坚决。", vi: "Cứng tức là trong quá trình thúc đẩy phải làm một lèo, quả đoán và kiên quyết.", py: "Gāng ne, jiùshì tuījìn guòchéng zhōng yào yìgǔ-zuòqì, guǒduàn jiānjué." }] },
+                                        { word: "酝酿", pinyin: "yùnniàng", type: "động từ", meaning_vi: "thai nghén, ấp ủ", meaning_zh: "本意是造酒的发酵过程，比喻做准备工作。", usage: "酝酿计划 (ấp ủ kế hoạch).", nuance: "Thời gian chuẩn bị âm thầm trước khi bùng nổ.", examples: [{ zh: "立法的过程本身就是酝酿探讨、形成共识的过程。", vi: "Bản thân quá trình lập pháp chính là quá trình thai nghén thảo luận, hình thành nhận thức chung.", py: "Lìfǎ de guòchéng běnshēn jiùshì yùnniàng tǎntào, xíngchéng gòngshí de guòchéng." }] },
+                                        { word: "磨合", pinyin: "móhé", type: "động từ", meaning_vi: "cọ xát (để dung hợp)", meaning_zh: "比喻在彼此合作的过程中逐渐相互适应、协调。", usage: "经过磨合 (trải qua sự cọ xát).", nuance: "Chỉ sự thích nghi sau những va chạm ban đầu.", examples: [{ zh: "经过长达半个世纪的磨合，目前有些做法已经比较成熟。", vi: "Trải qua sự cọ xát kéo dài nửa thế kỷ, hiện tại một số cách làm đã khá trưởng thành.", py: "Jīngguò cháng dá bàn gè shìjì de móhé, mùqián yǒuxiē zuòfǎ yǐjīng bǐjiào chéngshú." }] },
+                                        { word: "借鉴", pinyin: "jièjiàn", type: "động từ", meaning_vi: "tham khảo, mượn kinh nghiệm", meaning_zh: "研究别人或过去的事情，以便从中吸取经验或教训。", usage: "提供借鉴 (cung cấp kinh nghiệm tham khảo).", nuance: "Học hỏi cái hay từ người khác.", examples: [{ zh: "为其他城市提供了可以借鉴的宝贵经验。", vi: "Đã cung cấp kinh nghiệm quý báu có thể tham khảo cho các thành phố khác.", py: "Wèi qítā chéngshì tígōng le kěyǐ jièjiàn de bǎoguì jīngyàn." }] },
+                                        { word: "树立", pinyin: "shùlì", type: "động từ", meaning_vi: "xây dựng, thiết lập", meaning_zh: "建立（多用于抽象的好的事情）。", usage: "树立风气 (xây dựng phong khí/thói quen tốt).", nuance: "Dùng cho những điều trừu tượng tốt đẹp.", examples: [{ zh: "前端最重要的是法律刚性执行，立好规矩、养成习惯、树立风气。", vi: "Ở phần đầu quan trọng nhất là chấp hành pháp luật một cách cứng rắn, đặt ra quy củ, rèn luyện thói quen, thiết lập nếp sống.", py: "Qiánduān zuì zhòngyào de shì fǎlǜ gāngxìng zhíxíng, lì hǎo guīju, yǎngchéng xíguàn, shùlì fēngqì." }] },
+                                        { word: "公信力", pinyin: "gōngxìnlì", type: "danh từ", meaning_vi: "sức tín nhiệm (của công chúng)", meaning_zh: "使公众信任的力量。", usage: "政府公信力 (độ uy tín của chính phủ).", nuance: "Rất phổ biến trong báo chí, đánh giá cơ quan.", examples: [{ zh: "确保公共治理的公信力。", vi: "Đảm bảo sức tín nhiệm của việc quản trị công.", py: "Quèbǎo gōnggòng zhìlǐ de gōngxìnlì." }] },
+                                        { word: "一蹴而就", pinyin: "yícù'érjiù", type: "thành ngữ", meaning_vi: "một bước lên trời, thành công ngay lập tức", meaning_zh: "比喻事情轻而易举，一下子就获得成功。", usage: "Thường dùng phủ định: 并非一蹴而就 (không phải một sớm một chiều là xong).", nuance: "Nghĩa nhấn mạnh sự thành công phải qua quá trình.", examples: [{ zh: "上海的垃圾分类并非一蹴而就，而是不断试错和创新的过程。", vi: "Phân loại rác ở Thượng Hải không phải một bước là xong, mà là quá trình thử sai và đổi mới không ngừng.", py: "Shànghǎi de lājī fēnxiǎng bìngfēi yícù'érjiù, érshì búduàn shìcuò hé chuàngxīn de guòchéng." }] },
+                                        { word: "刚柔并济", pinyin: "gāngróu-bìngjì", type: "thành ngữ", meaning_vi: "cương nhu phối hợp", meaning_zh: "刚强的和柔和的互相配合。", usage: "Chỉ cách làm việc có nhu có cương.", nuance: "Khen ngợi phương pháp khéo léo.", examples: [{ zh: "有人说，政策制定与推行需要刚柔并济。", vi: "Có người nói, việc lập và thi hành chính sách cần cương nhu phối hợp.", py: "Yǒurén shuō, zhèngcè zhìdìng yǔ tuījìn xūyào gāngróu-bìngjì." }] },
+                                        { word: "循序渐进", pinyin: "xúnxù-jiànjìn", type: "thành ngữ", meaning_vi: "tiến lên theo thứ tự, tuần tự tiệm tiến", meaning_zh: "按照一定的顺序或步骤逐渐深入或提高。", usage: "Làm trạng ngữ.", nuance: "Phương pháp chậm mà chắc.", examples: [{ zh: "柔呢，就是政策形成过程要有吸收接纳，也要循序渐进。", vi: "Nhu tức là quá trình hình thành chính sách phải có sự tiếp thu, cũng phải tuần tự tiến dần.", py: "Róu ne, jiùshì zhèngcè xíngchéng guòchéng yào yǒu xīshōu jiēnà, yě yào xúnxù-jiànjìn." }] },
+                                        { word: "一鼓作气", pinyin: "yìgǔ-zuòqì", type: "thành ngữ", meaning_vi: "đánh một lèo, dốc toàn lực làm một mạch", meaning_zh: "比喻趁劲头大的时候鼓起干劲，一口气把工作做完。", usage: "Đẩy mạnh khí thế làm việc.", nuance: "Cổ vũ sự hăng hái.", examples: [{ zh: "刚呢，就是推进过程中要一鼓作气、果断坚决。", vi: "Cương tức là quá trình thúc đẩy phải dốc sức làm một mạch, quả đoán kiên quyết.", py: "Gāng ne, jiùshì tuījìn guòchéng zhōng yào yìgǔ-zuòqì, guǒduàn jiānjué." }] },
+                                        { word: "坚持不懈", pinyin: "jiānchí-búxiè", type: "thành ngữ", meaning_vi: "kiên trì không mệt mỏi, không chùn bước", meaning_zh: "形容做事情有恒心、有毅力，永远不放弃。", usage: "Làm trạng ngữ.", nuance: "Rất tích cực, quyết tâm cao.", examples: [{ zh: "政府和相关部门还是要保持足够的耐心，要坚持不懈地引导。", vi: "Chính quyền và ban ngành liên quan vẫn phải giữ đủ sự kiên nhẫn, kiên trì không mệt mỏi dẫn dắt.", py: "Zhèngfǔ hé xiāngguān bùmén háishì yào bǎochí zúgòu de nàixīn, yào jiānchí-búxiè de yǐndǎo." }] },
+                                        { word: "毕其功于一役", pinyin: "bì qí gōng yú yí yì", type: "thành ngữ", meaning_vi: "hoàn thành trong một trận đánh (nôn nóng cầu thành)", meaning_zh: "表示一次行动就完成所有本应分期做完的事。也可以形容急于求成。", usage: "Thường dùng dạng phủ định.", nuance: "Không thể hoàn thành xong ngay được.", examples: [{ zh: "好习惯的养成不可能毕其功于一役。", vi: "Việc bồi dưỡng thói quen tốt không thể nào hoàn thành chỉ trong một trận đánh.", py: "Hǎo xíguàn de yǎngchéng bù kěnéng bì qí gōng yú yí yì." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u3-l2-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "一+V.+了之", explanation: "Làm qua loa một việc gì đó cho xong chuyện (thường mang sắc thái tiêu cực).", examples: [{ zh: "将废弃物胡乱丢进垃圾桶，一扔了之的生活情景成了历史。", vi: "Cảnh tượng vứt vật phế thải bừa bãi vào thùng rác, ném xong là xong đã trở thành lịch sử.", py: "Jiāng fèiqìwù húluàn diū jìn lājītǒng, yì rēng liǎozhī de shēnghuó qíngjǐng chéng le lìshǐ." }] },
+                                        { structure: "A归A，(但是)……", explanation: "A thì mặc A, nhưng... (Biểu thị sự nhượng bộ, trọng tâm nằm ở vế sau).", examples: [{ zh: "可玩笑归玩笑，垃圾分类对垃圾减量不是小事儿。", vi: "Nói đùa thì mặc đùa, nhưng phân loại rác đối với giảm thiểu rác thải không phải chuyện nhỏ.", py: "Kě wánxiào guī wánxiào, lājī fēnxiǎng duì lājī jiǎnliàng bú shì xiǎoshìr." }] },
+                                        { structure: "何必……？", explanation: "Hà tất phải...? Có cần thiết phải...? (Dùng ngữ khí phản vấn để biểu thị không cần thiết).", examples: [{ zh: "不就是扔个垃圾嘛，区区小事何必那么较真？", vi: "Chẳng phải chỉ là vứt rác thôi sao, chuyện cỏn con thế hà tất phải nghiêm túc chấp nhặt vậy?", py: "Bú jiùshì rēng gè lājī ma, qūqū xiǎoshì hébì nàme jiàozhēn?" }] },
+                                        { structure: "并非……，而是……", explanation: "Không phải là..., mà là... (Dùng để đính chính, nhấn mạnh bản chất thực sự).", examples: [{ zh: "上海的垃圾分类并非一蹴而就，而是不断试错和创新的过程。", vi: "Phân loại rác ở Thượng Hải không phải một bước là xong, mà là quá trình thử sai và đổi mới không ngừng.", py: "Shànghǎi de lājī fēnxiǎng bìngfēi yícù'érjiù, érshì búduàn shìcuò hé chuàngxīn de guòchéng." }] },
+                                        { structure: "为……做(好)铺垫", explanation: "Tạo lớp lót, làm bước đệm cho... (Chuẩn bị nền tảng cho việc gì đó ở tương lai).", examples: [{ zh: "基层的大量试点为最终的政策推行做好了铺垫。", vi: "Việc thử nghiệm ở diện rộng tại cơ sở đã làm tốt bước đệm cho việc triển khai chính sách cuối cùng.", py: "Jīcéng de dàliàng shìdiǎn wèi zuìzhōng de zhèngcè tuīxíng zuò hǎo le pūdiàn." }] }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "u3-l3", title: "课文三：“塑战”能否速决？",
+                            sections: [
+                                {
+                                    id: "u3-l3-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 塑料给人类生活带来了哪些便利？",
+                                        "2. 你清楚塑料对环境的危害吗？都有哪些？",
+                                        "3. 如果在生活中限制一次性塑料制品的使用，你认为我们会遇到哪些挑战？"
+                                    ]
+                                },
+                                {
+                                    id: "u3-l3-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">“塑战”能否速决？</h2>
+                                        <p>塑料被<ruby class='highlight-word' data-word='誉'>誉<rt>yù</rt></ruby>为人类最伟大的发明之一，因其独特的性能在人类生活中被广泛应用，已经<ruby class='highlight-word' data-word='渗透'>渗透<rt>shèntòu</rt></ruby>到我们<ruby class='highlight-word' data-word='衣食住行'>衣食住行<rt>yī-shí-zhù-xíng</rt></ruby>的方方面面，在当今人类文明的进程中扮演着<ruby class='highlight-word' data-word='举足轻重'>举足轻重<rt>jǔzú-qīngzhòng</rt></ruby>的角色。然而，近年来随着社会的快速发展，塑料垃圾产出量瞬间爆炸，<ruby class='highlight-word' data-word='泛滥成灾'>泛滥成灾<rt>fànlàn-chéngzāi</rt></ruby>，其中的<ruby class='highlight-word' data-word='罪魁祸首'>罪魁祸首<rt>zuìkuí-huòshǒu</rt></ruby>便是塑料袋。</p>
+                                        <p>科学技术是一把“<ruby class='highlight-word' data-word='双刃剑'>双刃剑<rt>shuāngrènjiàn</rt></ruby>”，诞生于科学家实验室中的塑料袋在给人类生活带来极大便利的同时，也给我们的地球带来了白色污染的<ruby class='highlight-word' data-word='顽疾'>顽疾<rt>wánjí</rt></ruby>，经久难愈，一家英国媒体<ruby class='highlight-word' data-word='痛恨'>痛恨<rt>tònghèn</rt></ruby>之余，甚至给其贴上“人类最糟糕的发明”的<ruby class='highlight-word' data-word='标签'>标签<rt>biāoqiān</rt></ruby>。</p>
+                                        <p>我们深知白色污染的恐怖，但是“无塑化”生活又<ruby class='highlight-word' data-word='谈何容易'>谈何容易<rt>tánhéróngyì</rt></ruby>？</p>
+                                        <p class="font-bold">“限塑”升级为“禁塑”</p>
+                                        <p>国家发展改革委、生态环境部2020年1月19日公布《关于进一步加强塑料污染治理的意见》，到2020年底，我国将率先在部分地区、部分领域禁止、限制部分塑料制品的生产、销售和使用，如：一次性塑料棉签、不可<ruby class='highlight-word' data-word='降解'>降解<rt>jiàngjiě</rt></ruby>一次性塑料吸管、不可降解塑料袋等。相比旧版“限塑令”，本次“禁塑令”更具体、更直接地切入了人们的生活。</p>
+                                        <p>虽然“禁塑令”在部分城市已先行执行，但效果并不理想。有媒体在政策已<ruby class='highlight-word' data-word='落地'>落地<rt>luòdì</rt></ruby>的广州市街头随机采访50位居民，居然有近6成完全不知道“禁塑令”。</p>
+                                        <p>2008年的“限塑令”作为当年的社会热点曾广受关注，但在时间消磨下，此后竟成了“多加两毛买个袋子”的存在。此次政令再度升级，真的能减少塑料污染吗？</p>
+                                        <p class="font-bold">“无塑化”前路漫漫</p>
+                                        <p>新版“限塑令”一发布，关于“禁止使用不可降解塑料”这一点，大部分人首先想到的是塑料替代品。其实市面上并不缺乏塑料替代品，但是谈及高昂的成本，人们<ruby class='highlight-word' data-word='望而却步'>望而却步<rt>wàng'érquèbù</rt></ruby>。</p>
+                                        <p>如果说替代品的核心在于减少污染，那么塑料回收，更应是我们关注的重点。联合国环境规划署(UNEP)2018年的一份报告称，全世界总计生产出的90亿吨塑料制品中，被循环利用的只有9%。</p>
+                                        <p>互联网带来的便利生活可以说是“限塑令”的最大敌人。别说超市购物、菜场买菜用几个塑料袋，就是每天中午一份外卖，回家网购些日常用品，随便拆拆快递，都是一堆塑料垃圾，而这些垃圾最终被草草地丢进垃圾箱，已成为我们生活的日常。</p>
+                                        <p>人们早已习惯了有塑料的便利生活，又怎么可能在<ruby class='highlight-word' data-word='一朝一夕'>一朝一夕<rt>yìzhāo-yìxī</rt></ruby>就戒掉对塑料的“瘾”？重新塑造被塑料慢慢渗透的生活，只有从生活细节中入手，才有可能将塑料从我们的生活中<ruby class='highlight-word' data-word='剥离'>剥离<rt>bōlí</rt></ruby>。</p>
+                                        <p class="font-bold"><ruby class='highlight-word' data-word='公益'>公益<rt>gōngyì</rt></ruby>，助力“无塑化”生活</p>
+                                        <p>可喜的是，快递或者外卖行业的企业在“惯坏”我们的同时，也在借助一系列公益活动着手改善现状，增强环保意识。</p>
+                                        <p>2019年8月，菜鸟<ruby class='highlight-word' data-word='携手'>携手<rt>xiéshǒu</rt></ruby>通达、百世在浙江全面启动“回箱计划”，首批铺设1500个绿色回收箱，推进快递包装分类回收、二次利用，并宣布将在全国投放5万个绿色回收箱。</p>
+                                        <p>参与环保公益活动并不只是外卖快递相关行业的责任，越来越多的企业和公益组织也在通过一系列的公益活动去填补人们塑料环保意识的缺失。</p>
+                                        <p>互联网巨头腾讯虽然不是塑料垃圾的制造者，但在推动无塑化环保进程中也<ruby class='highlight-word' data-word='不遗余力'>不遗余力<rt>bùyí-yúlì</rt></ruby>。在国内最大的互联网公益平台“腾讯公益”，我们看到既有乡村源头垃圾减量的“原生态智慧减塑”计划，也有号召“减少一枚塑料袋，还给海洋生物一口深呼吸”的“助力无塑化环保计划”。在这些线上线下联动的公益活动中，更令人欣慰的是越来越多的孩子参与其中，无塑化环保理念开始植入孩子的成长过程，并成为孩子们生活的一部分。</p>
+                                        <p>无论此次“限塑令”能否真正推动“无塑化”生活的实现，面对我们赖以生存的地球，尽可能地通过生活的点点滴滴，从自身做起并带动身边的人去改变，这才是正确的“无塑化”之路。</p>
+                                        <p>塑战，无法速决，但“环保从个人做起”的理念正在深入人心，只有这样才能将“塑战”进行到底。</p>
+                                    `
+                                },
+                                {
+                                    id: "u3-l3-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "誉", pinyin: "yù", type: "động từ", meaning_vi: "được ca ngợi là", meaning_zh: "称赞。", usage: "被誉为... (được ca ngợi là...).", nuance: "Trang trọng, dùng để khen ngợi công lao to lớn.", examples: [{ zh: "塑料被誉为人类最伟大的发明之一。", vi: "Nhựa được ca ngợi là một trong những phát minh vĩ đại nhất của nhân loại.", py: "Sùliào bèi yù wéi rénlèi zuì wěidà de fāmíng zhī yī." }] },
+                                        { word: "渗透", pinyin: "shèntòu", type: "động từ", meaning_vi: "thẩm thấu, len lỏi", meaning_zh: "比喻某物逐渐进入并向其他方面扩展，多用于抽象事物。", usage: "渗透到方方面面 (len lỏi vào mọi mặt).", nuance: "Chỉ sự lan tỏa từ từ nhưng bao trùm.", examples: [{ zh: "塑料已经渗透到我们衣食住行的方方面面。", vi: "Nhựa đã len lỏi vào mọi mặt trong đời sống sinh hoạt của chúng ta.", py: "Sùliào yǐjīng shèntòu dào wǒmen yī-shí-zhù-xíng de fāngfāng miànmiàn." }] },
+                                        { word: "双刃剑", pinyin: "shuāngrènjiàn", type: "danh từ", meaning_vi: "con dao hai lưỡi", meaning_zh: "两面都有刃的剑，用来形容事情的双重影响性，既有利也有弊。", usage: "是一把双刃剑 (là một con dao hai lưỡi).", nuance: "Ẩn dụ chỉ một việc có cả mặt tốt lẫn mặt xấu.", examples: [{ zh: "科学技术是一把“双刃剑”。", vi: "Khoa học công nghệ là một 'con dao hai lưỡi'.", py: "Kēxué jìshù shì yì bǎ “shuāngrènjiàn”." }] },
+                                        { word: "顽疾", pinyin: "wánjí", type: "danh từ", meaning_vi: "căn bệnh khó chữa (nghĩa bóng: vấn nạn)", meaning_zh: "难治的疾病。", usage: "社会的顽疾 (vấn nạn của xã hội).", nuance: "Ám chỉ vấn đề đã tồn tại lâu và rất khó giải quyết.", examples: [{ zh: "给我们的地球带来了白色污染的顽疾，经久难愈。", vi: "Mang lại cho trái đất của chúng ta vấn nạn ô nhiễm trắng, rất lâu vẫn khó chữa khỏi.", py: "Gěi wǒmen de dìqiú dàilái le báisè wūrǎn de wánjí, jīngjiǔ nányù." }] },
+                                        { word: "痛恨", pinyin: "tònghèn", type: "động từ", meaning_vi: "căm hận, vô cùng ghét", meaning_zh: "极端憎恨。", usage: "痛恨之余 (trong lúc căm phẫn).", nuance: "Mức độ ghét bỏ vô cùng mãnh liệt.", examples: [{ zh: "一家英国媒体痛恨之余，甚至给其贴上“最糟糕的发明”的标签。", vi: "Một hãng truyền thông Anh trong lúc căm hận thậm chí đã gắn cho nó cái mác 'phát minh tồi tệ nhất'.", py: "Yì jiā Yīngguó méitǐ tònghèn zhīyú, shènzhì gěi qí tiē shàng “zuì zāogāo de fāmíng” de biāoqiān." }] },
+                                        { word: "标签", pinyin: "biāoqiān", type: "danh từ", meaning_vi: "nhãn mác, mác", meaning_zh: "贴在或系在物品上，标明品名、用途、价格等的纸片。", usage: "给……贴上标签 (gắn mác cho...).", nuance: "Nghĩa bóng chỉ việc phân loại, phán xét một cách rập khuôn.", examples: [{ zh: "甚至给其贴上“人类最糟糕的发明”的标签。", vi: "Thậm chí đã dán mác 'phát minh tồi tệ nhất của nhân loại' cho nó.", py: "Shènzhì gěi qí tiē shàng “rénlèi zuì zāogāo de fāmíng” de biāoqiān." }] },
+                                        { word: "降解", pinyin: "jiàngjiě", type: "động từ", meaning_vi: "phân hủy (hóa học/sinh học)", meaning_zh: "化学术语，分解。", usage: "可降解塑料 (nhựa có thể phân hủy).", nuance: "Thuật ngữ chuyên ngành, bảo vệ môi trường.", examples: [{ zh: "不可降解一次性塑料吸管。", vi: "Ống hút nhựa dùng một lần không thể phân hủy.", py: "Bùkě jiàngjiě yícìxìng sùliào xīguǎn." }] },
+                                        { word: "落地", pinyin: "luòdì", type: "động từ", meaning_vi: "đi vào thực tế, triển khai", meaning_zh: "指某项理念、战略、任务或项目，落到实处，产生实际效果。", usage: "政策落地 (chính sách đi vào thực tế).", nuance: "Từ vựng hành chính, dự án.", examples: [{ zh: "有媒体在政策已落地的广州市街头随机采访。", vi: "Có phương tiện truyền thông đã phỏng vấn ngẫu nhiên trên đường phố Quảng Châu - nơi chính sách đã đi vào thực tế.", py: "Yǒu méitǐ zài zhèngcè yǐ luòdì de Guǎngzhōu shì jiētóu suíjī cǎifǎng." }] },
+                                        { word: "剥离", pinyin: "bōlí", type: "động từ", meaning_vi: "tách ra, lột bỏ", meaning_zh: "使脱落、分开。", usage: "将塑料从生活中剥离 (tách nhựa ra khỏi cuộc sống).", nuance: "Nhấn mạnh quá trình tách rời khó khăn.", examples: [{ zh: "只有从生活细节中入手，才有可能将塑料从我们的生活中剥离。", vi: "Chỉ có bắt tay từ những chi tiết cuộc sống, mới có khả năng tách bỏ nhựa ra khỏi cuộc sống của chúng ta.", py: "Zhǐyǒu cóng shēnghuó xìjié zhōng rùshǒu, cái yǒukěnéng jiāng sùliào cóng wǒmen de shēnghuó zhōng bōlí." }] },
+                                        { word: "公益", pinyin: "gōngyì", type: "danh từ", meaning_vi: "lợi ích công cộng, từ thiện", meaning_zh: "公共的利益（多指卫生、救济等群众福利事业）。", usage: "公益活动 (hoạt động từ thiện vì cộng đồng).", nuance: "Tích cực, đóng góp cho xã hội.", examples: [{ zh: "企业也在借助一系列公益活动着手改善现状。", vi: "Các doanh nghiệp cũng đang nhờ vào một loạt các hoạt động từ thiện cộng đồng để bắt tay vào cải thiện hiện trạng.", py: "Qǐyè yě zài jièzhù yí xìliè gōngyì huódòng zhuóshǒu gǎishàn xiànzhuàng." }] },
+                                        { word: "携手", pinyin: "xiéshǒu", type: "động từ", meaning_vi: "tay trong tay, bắt tay (hợp tác)", meaning_zh: "手拉着手，比喻共同做某事。", usage: "携手合作 (bắt tay hợp tác).", nuance: "Văn phong trang trọng, diễn tả sự đoàn kết.", examples: [{ zh: "菜鸟携手通达、百世在浙江全面启动“回箱计划”。", vi: "Cainiao bắt tay cùng Tongda, Baishi khởi động toàn diện 'Kế hoạch thu hồi hộp' tại Chiết Giang.", py: "Càiniǎo xiéshǒu Tōngdá, Bǎishì zài Zhèjiāng quánmiàn qǐdòng “huí xiāng jìhuà”." }] },
+                                        { word: "衣食住行", pinyin: "yī-shí-zhù-xíng", type: "thành ngữ", meaning_vi: "ăn mặc ở đi lại (mọi mặt đời sống)", meaning_zh: "穿衣、吃饭、居住、行路，指生活上的基本需要。", usage: "Thường dùng để bao quát toàn bộ nhu cầu cơ bản.", nuance: "Gần gũi, đời thường.", examples: [{ zh: "塑料已经渗透到我们衣食住行的方方面面。", vi: "Nhựa đã len lỏi vào mọi mặt ăn mặc ở đi lại của chúng ta.", py: "Sùliào yǐjīng shèntòu dào wǒmen yī-shí-zhù-xíng de fāngfāng miànmiàn." }] },
+                                        { word: "举足轻重", pinyin: "jǔzú-qīngzhòng", type: "thành ngữ", meaning_vi: "có vai trò then chốt, cử túc khinh trọng", meaning_zh: "非常重要。", usage: "扮演着举足轻重的角色 (đóng vai trò vô cùng quan trọng).", nuance: "Nhấn mạnh sức ảnh hưởng lớn, xoay chuyển cục diện.", examples: [{ zh: "在当今人类文明的进程中扮演着举足轻重的角色。", vi: "Đóng vai trò cực kỳ quan trọng trong tiến trình của nền văn minh nhân loại ngày nay.", py: "Zài dāngjīn rénlèi wénmíng de jìnchéng zhōng bǎnyǎn zhe jǔzú-qīngzhòng de juésè." }] },
+                                        { word: "泛滥成灾", pinyin: "fànlàn-chéngzāi", type: "thành ngữ", meaning_vi: "tràn lan thành tai họa", meaning_zh: "太多了以致造成灾难。", usage: "Rác thải, thông tin, hàng giả...", nuance: "Mức độ cực kì nghiêm trọng, không thể kiểm soát.", examples: [{ zh: "塑料垃圾产出量瞬间爆炸，泛滥成灾。", vi: "Lượng rác thải nhựa được tạo ra bùng nổ trong chớp mắt, tràn lan thành tai họa.", py: "Sùliào lājī chǎnchūliàng shùnjiān bàozhà, fànlàn-chéngzāi." }] },
+                                        { word: "罪魁祸首", pinyin: "zuìkuí-huòshǒu", type: "thành ngữ", meaning_vi: "kẻ đầu sỏ, thủ phạm chính", meaning_zh: "造成灾祸的主要原因或人。", usage: "Làm chủ ngữ, tân ngữ.", nuance: "Lên án mạnh mẽ nguồn gốc gây họa.", examples: [{ zh: "其中的罪魁祸首便是塑料袋。", vi: "Trong đó thủ phạm đầu sỏ chính là túi nilon.", py: "Qízhōng de zuìkuí-huòshǒu biàn shì sùliàodài." }] },
+                                        { word: "谈何容易", pinyin: "tánhéróngyì", type: "thành ngữ", meaning_vi: "nói dễ hơn làm, đâu có dễ", meaning_zh: "指事情做起来并不像说的那样简单。", usage: "Câu phản vấn.", nuance: "Cảm thán sự khó khăn trong thực tế.", examples: [{ zh: "但是“无塑化”生活又谈何容易？", vi: "Nhưng cuộc sống 'không đồ nhựa' đâu có dễ dàng gì?", py: "Dànshì “wúsùhuà” shēnghuó yòu tánhéróngyì?" }] },
+                                        { word: "望而却步", pinyin: "wàng'érquèbù", type: "thành ngữ", meaning_vi: "thấy mà chùn bước", meaning_zh: "却步：不敢前进，向后退。形容事物可怕或讨厌，使人一看就往后退缩。", usage: "Làm vị ngữ.", nuance: "Cảm giác e ngại, sợ hãi trước khó khăn.", examples: [{ zh: "但是谈及高昂的成本，人们望而却步。", vi: "Nhưng nhắc đến chi phí đắt đỏ, người ta liền thấy mà chùn bước.", py: "Dànshì tánjí gāo'áng de chéngběn, rénmen wàng'érquèbù." }] },
+                                        { word: "一朝一夕", pinyin: "yìzhāo-yìxī", type: "thành ngữ", meaning_vi: "một sớm một chiều", meaning_zh: "朝：早晨；夕：晚上。形容很短的时间。", usage: "Thường dùng trong câu phủ định.", nuance: "Chỉ thời gian rất ngắn.", examples: [{ zh: "人们又怎么可能在一朝一夕就戒掉对塑料的“瘾”？", vi: "Mọi người làm sao có thể cai được 'cơn nghiện' đồ nhựa chỉ trong một sớm một chiều?", py: "Rénmen yòu zěnme kěnéng zài yìzhāo-yìxī jiù jièdiào duì sùliào de “yǐn”?" }] },
+                                        { word: "不遗余力", pinyin: "bùyí-yúlì", type: "thành ngữ", meaning_vi: "dốc hết sức lực, không tiếc sức", meaning_zh: "把全部力量都使出来，一点儿也不保留。", usage: "Làm trạng ngữ hoặc vị ngữ.", nuance: "Cống hiến hết mình.", examples: [{ zh: "但在推动无塑化环保进程中也不遗余力。", vi: "Nhưng trong việc thúc đẩy tiến trình bảo vệ môi trường không đồ nhựa cũng dốc hết sức mình.", py: "Dàn zài tuīdòng wúsùhuà huánbǎo jìnchéng zhōng yě bùyí-yúlì." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u3-l3-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "被誉为……", explanation: "Được ca ngợi là..., được vinh danh là... Dùng để đề cao một thành tựu, giá trị lớn.", examples: [{ zh: "塑料被誉为人类最伟大的发明之一。", vi: "Nhựa được ca ngợi là một trong những phát minh vĩ đại nhất của nhân loại.", py: "Sùliào bèi yù wéi rénlèi zuì wěidà de fāmíng zhī yī." }] },
+                                        { structure: "扮演……的角色", explanation: "Đóng vai trò... Dùng để biểu thị chức năng, vị trí của sự vật/sự việc.", examples: [{ zh: "塑料在当今人类文明的进程中扮演着举足轻重的角色。", vi: "Nhựa đóng vai trò vô cùng quan trọng trong tiến trình của nền văn minh nhân loại ngày nay.", py: "Sùliào zài dāngjīn rénlèi wénmíng de jìnchéng zhōng bǎnyǎn zhe jǔzú-qīngzhòng de juésè." }] },
+                                        { structure: "经久+难/不+V.", explanation: "Đã qua thời gian rất dài mà vẫn khó/không... (thường là những từ như phai mờ, thay đổi, chữa khỏi).", examples: [{ zh: "塑料袋给我们的地球带来了白色污染的顽疾，经久难愈。", vi: "Túi nilon mang lại cho trái đất của chúng ta căn bệnh trầm kha là ô nhiễm trắng, rất lâu vẫn khó chữa khỏi.", py: "Sùliàodài gěi wǒmen de dìqiú dàilái le báisè wūrǎn de wánjí, jīngjiǔ nányù." }] },
+                                        { structure: "(在)……之余", explanation: "Trong lúc, sau khi... (Biểu thị vào thời gian rảnh rỗi hoặc ngoài việc chính ra).", examples: [{ zh: "一家英国媒体痛恨之余，甚至给其贴上“人类最糟糕的发明”的标签。", vi: "Một hãng truyền thông Anh trong lúc căm hận thậm chí đã gắn mác 'phát minh tồi tệ nhất của nhân loại' cho nó.", py: "Yì jiā Yīngguó méitǐ tònghèn zhīyú, shènzhì gěi qí tiē shàng “rénlèi zuì zāogāo de fāmíng” de biāoqiān." }] },
+                                        { structure: "从……入手", explanation: "Bắt tay vào từ..., xuất phát từ... (Chỉ điểm bắt đầu để giải quyết một việc).", examples: [{ zh: "只有从生活细节中入手，才有可能将塑料从我们的生活中剥离。", vi: "Chỉ có bắt tay vào từ những chi tiết cuộc sống, mới có khả năng lột bỏ nhựa ra khỏi cuộc sống của chúng ta.", py: "Zhǐyǒu cóng shēnghuó xìjié zhōng rùshǒu, cái yǒukěnéng jiāng sùliào cóng wǒmen de shēnghuó zhōng bōlí." }] }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+        // --- CUSTOM HOOK: LocalStorage ---
+        function useLocalStorage(key, initialValue) {
+            const [storedValue, setStoredValue] = useState(() => {
+                try {
+                    const item = window.localStorage.getItem(key);
+                    return item ? JSON.parse(item) : initialValue;
+                } catch (error) { return initialValue; }
+            });
+            const setValue = value => {
+                try {
+                    const valueToStore = value instanceof Function ? value(storedValue) : value;
+                    setStoredValue(valueToStore);
+                    window.localStorage.setItem(key, JSON.stringify(valueToStore));
+                } catch (error) { console.error(error); }
+            };
+            return [storedValue, setValue];
+        }
+
+        // --- HELPER: Flatten Vocabulary ---
+        const getAllVocab = () => {
+            let all = [];
+            database.units.forEach(u => u.lessons.forEach(l => l.sections.forEach(s => {
+                if (s.type === 'vocabulary') s.items.forEach(item => all.push({ ...item, unitTitle: u.title, lessonTitle: l.title }));
+            })));
+            return all;
+        };
+        const globalVocab = getAllVocab();
+
+        // --- UI COMPONENTS ---
+        const Icon = ({ name, className }) => <i className={`ph ph-${name} ${className || ''}`}></i>;
+
+        const WordCard = ({ item, mode, isSaved, onToggleSave }) => {
+            const toggleReveal = (e) => {
+                if (mode === 'review') e.currentTarget.classList.toggle('revealed');
+            };
+
+            return (
+                <div className="bg-white border border-teal-100 shadow-sm rounded-xl p-6 hover:shadow-md transition-all relative overflow-hidden group">
+                    <div className="flex flex-col md:flex-row gap-6">
+                        {/* Cột trái: Từ vựng */}
+                        <div className="w-full md:w-1/3 shrink-0 relative">
+                            {/* Nút thả tim (Bookmark) */}
+                            <button 
+                                onClick={() => onToggleSave(item.word)} 
+                                className={`absolute right-0 top-0 p-2 rounded-full transition-colors ${isSaved ? 'text-red-500 bg-red-50 hover:bg-red-100' : 'text-ink-400 hover:bg-ink-100 hover:text-red-400'}`}
+                                title={isSaved ? "Bỏ lưu từ này" : "Lưu vào sổ tay"}
+                            >
+                                <Icon name="heart" className={`text-xl ${isSaved ? 'weight-fill' : ''}`} />
+                            </button>
+
+                            <div className="flex items-baseline gap-3 mb-2 pr-10">
+                                <h3 className="text-4xl font-bold font-zh text-ink-900 tracking-wide">{item.word}</h3>
+                            </div>
+                            <span className={`text-xl text-teal-600 font-medium block mb-3 blur-reveal`} onClick={toggleReveal}>{item.pinyin}</span>
+                            
+                            <span className="inline-block px-2.5 py-1 bg-ink-50 text-ink-600 rounded text-xs font-semibold mb-3 border border-ink-200">{item.type}</span>
+                            <p className={`text-[1.05rem] font-medium text-ink-800 mb-2 blur-reveal`} onClick={toggleReveal}>{item.meaning_vi}</p>
+                            <p className="text-sm text-ink-600 font-zh leading-relaxed bg-ink-50 p-2 rounded">{item.meaning_zh}</p>
+                        </div>
+                        
+                        {/* Cột phải: Ngữ cảnh */}
+                        <div className="w-full md:w-2/3">
+                            <div className="bg-teal-50 rounded-lg p-4 mb-4 border border-teal-100/50">
+                                <h4 className="text-xs font-bold text-teal-700 uppercase mb-2 flex items-center"><Icon name="info" className="mr-1" /> 语境用法</h4>
+                                <p className="text-sm text-ink-700 mb-1"><span className="font-semibold">Cách dùng:</span> {item.usage}</p>
+                                <p className="text-sm text-ink-700"><span className="font-semibold text-teal-700">Sắc thái:</span> {item.nuance}</p>
+                            </div>
+                            <div>
+                                <h4 className="text-xs font-bold text-ink-400 uppercase mb-3 flex items-center"><Icon name="chat-circle-text" className="mr-1" /> 例句</h4>
+                                <ul className="space-y-4">
+                                    {item.examples.map((ex, idx) => (
+                                        <li key={idx} className="pl-3 border-l-2 border-teal-300">
+                                            <p className="font-zh text-ink-900 text-lg mb-1">
+                                                {ex.zh}
+                                            </p>
+                                            <p className={`text-sm text-teal-700 font-medium mb-0.5 blur-reveal`} onClick={toggleReveal}>{ex.py}</p>
+                                            <p className={`text-sm text-ink-600 italic blur-reveal`} onClick={toggleReveal}>{ex.vi}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const SectionView = ({ section, mode, onSearchRequest, savedWords, toggleSavedWord }) => {
+            useEffect(() => {
+                document.querySelectorAll('.blur-reveal.revealed').forEach(el => el.classList.remove('revealed'));
+            }, [mode, section.id]);
+
+            const containerRef = useRef(null);
+            useEffect(() => {
+                if (section.type === 'text' && containerRef.current) {
+                    const handleWordClick = (e) => {
+                        const target = e.target.closest('.highlight-word');
+                        if (target && onSearchRequest) onSearchRequest(target.getAttribute('data-word'));
+                    };
+                    containerRef.current.addEventListener('click', handleWordClick);
+                    return () => { if(containerRef.current) containerRef.current.removeEventListener('click', handleWordClick); }
+                }
+            }, [section.id, onSearchRequest]);
+
+            if (section.type === 'pre-reading') {
+                return (
+                    <div className="max-w-3xl mx-auto">
+                        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center mb-6 pb-4 border-b border-ink-100 font-zh"><Icon name={section.icon} className="text-amber-500 mr-3 weight-fill" /> {section.title}</h2>
+                            <div className="space-y-4">
+                                {section.content.map((q, idx) => (
+                                    <div key={idx} className="flex gap-4 p-4 rounded-xl bg-ink-50 hover:bg-teal-50 transition-colors border border-transparent hover:border-teal-100">
+                                        <div className="text-teal-500 font-bold text-xl mt-0.5">Q.</div>
+                                        <p className="font-zh text-lg text-ink-800 leading-relaxed">{q}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'text') {
+                return (
+                    <div className="max-w-3xl mx-auto" ref={containerRef}>
+                        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-ink-200 text-content relative">
+                            <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'vocabulary') {
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex items-center justify-between mb-8 pb-4 border-b border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center"><Icon name={section.icon} className="text-teal-600 mr-3 weight-fill" /> {section.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                            {section.items.map((item, idx) => (
+                                <WordCard key={idx} item={item} mode={mode} isSaved={savedWords.includes(item.word)} onToggleSave={toggleSavedWord} />
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'grammar') {
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className="mb-8 pb-4 border-b border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center"><Icon name={section.icon} className="text-teal-600 mr-3 weight-fill" /> {section.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                            {section.items.map((item, idx) => (
+                                <div key={idx} className="bg-white border border-ink-200 shadow-sm rounded-xl p-6">
+                                    <h3 className="text-xl font-bold text-teal-700 mb-3 font-zh">{item.structure}</h3>
+                                    <p className="text-ink-700 mb-5 leading-relaxed bg-surface p-4 rounded-lg border border-ink-100">{item.explanation}</p>
+                                    <div className="space-y-4 pl-4 border-l-2 border-teal-300">
+                                        {item.examples.map((ex, i) => (
+                                            <div key={i}>
+                                                <p className="font-zh font-medium text-ink-900 text-[1.05rem] mb-1">{ex.zh}</p>
+                                                <p className={`text-sm text-teal-600 font-medium mb-0.5 blur-reveal`} onClick={(e)=>{if(mode==='review')e.currentTarget.classList.toggle('revealed')}}>{ex.py}</p>
+                                                <p className={`text-sm text-ink-600 blur-reveal`} onClick={(e)=>{if(mode==='review')e.currentTarget.classList.toggle('revealed')}}>{ex.vi}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+            return null;
+        };
+
+        // --- QUIZ COMPONENT (25 QUESTIONS FOR UNIT 3) ---
+        const QuizModal = ({ onClose, vocabData, updateStats }) => {
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [score, setScore] = useState(0);
+            const [answeredState, setAnsweredState] = useState(null);
+            
+            useEffect(() => {
+                if (vocabData.length < 10) { alert("Cần ít nhất 10 từ vựng để tạo bài kiểm tra tự động."); onClose(); return; }
+                
+                // Shuffle data to pick random words
+                const shuffledVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                const generatedQuestions = [];
+
+                // 1. Generate 10 Câu trắc nghiệm nghĩa (Meaning)
+                for (let i = 0; i < 10 && i < shuffledVocab.length; i++) {
+                    const vocab = shuffledVocab[i];
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.meaning_vi, ...wrongOpts.map(v => v.meaning_vi)].sort(() => 0.5 - Math.random());
+                    
+                    generatedQuestions.push({
+                        vocab, type: 'meaning', category: 'Trắc nghiệm nghĩa',
+                        text: `Nghĩa của từ <strong class="text-teal-700 font-zh mx-1 text-xl">${vocab.word}</strong> là gì?`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.meaning_vi)
+                    });
+                }
+
+                // 2. Generate 10 Câu điền từ (Fill in the blank)
+                const fillVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                for (let i = 0; i < 10 && i < fillVocab.length; i++) {
+                    const vocab = fillVocab[i];
+                    if(!vocab.examples || vocab.examples.length === 0) continue;
+                    
+                    const exampleSentence = vocab.examples[0].zh;
+                    if(!exampleSentence.includes(vocab.word)) continue;
+
+                    const blanked = exampleSentence.replace(vocab.word, " _____ ");
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.word, ...wrongOpts.map(v => v.word)].sort(() => 0.5 - Math.random());
+
+                    generatedQuestions.push({
+                        vocab, type: 'fill', category: 'Điền từ vào chỗ trống',
+                        text: `Chọn từ thích hợp điền vào chỗ trống:<br><span class="font-zh text-lg block mt-3 p-3 bg-ink-50 rounded border border-ink-200">${blanked}</span>`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.word)
+                    });
+                }
+
+                // 3. Generate 5 Câu phân biệt từ (Differentiation / Synonym check)
+                const diffVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                for (let i = 0; i < 5 && i < diffVocab.length; i++) {
+                    const vocab = diffVocab[i];
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.pinyin, ...wrongOpts.map(v => v.pinyin)].sort(() => 0.5 - Math.random());
+
+                    generatedQuestions.push({
+                        vocab, type: 'diff', category: 'Phân biệt cách đọc / Phiên âm',
+                        text: `Phiên âm chính xác của từ <strong class="text-teal-700 font-zh mx-1 text-xl">${vocab.word}</strong> (${vocab.meaning_vi}) là gì?`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.pinyin)
+                    });
+                }
+
+                setQuestions(generatedQuestions);
+            }, [vocabData, onClose]);
+
+            const handleAnswer = (idx) => {
+                if (answeredState) return;
+                const isCorrect = idx === questions[currentIndex].answerIdx;
+                setAnsweredState({ selectedIdx: idx, isCorrect });
+                if (isCorrect) setScore(s => s + 1);
+            };
+
+            const handleNext = () => {
+                if (currentIndex === questions.length - 1) {
+                    updateStats(score + (answeredState.isCorrect ? 1 : 0), questions.length);
+                }
+                setAnsweredState(null);
+                setCurrentIndex(i => i + 1);
+            };
+
+            if (questions.length === 0) return null;
+            const isFinished = currentIndex >= questions.length;
+
+            return (
+                <div className="fixed inset-0 bg-ink-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+                    <div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                        <div className="h-16 px-6 bg-teal-50 border-b border-teal-100 flex items-center justify-between shrink-0">
+                            <h2 className="font-bold text-teal-800 text-lg flex items-center"><Icon name="pencil-simple" className="mr-2" /> Luyện tập HSK Tổng hợp (25 Câu)</h2>
+                            <button onClick={onClose} className="text-ink-400 hover:text-ink-800"><Icon name="x" className="text-xl weight-bold" /></button>
+                        </div>
+                        <div className="p-6 md:p-8 flex-1 overflow-y-auto">
+                            {isFinished ? (
+                                <div className="text-center py-10">
+                                    <Icon name="trophy" className="text-6xl text-amber-400 mb-4 weight-fill mx-auto" />
+                                    <h2 className="text-2xl font-bold text-ink-900 mb-2">Hoàn thành xuất sắc!</h2>
+                                    <p className="text-lg text-ink-600 mb-8">Điểm của bạn: <strong className="text-teal-600 text-2xl">{score}/{questions.length}</strong></p>
+                                    <button onClick={onClose} className="px-6 py-3 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 transition-colors">Đóng cửa sổ</button>
+                                </div>
+                            ) : (
+                                <div>
+                                    <div className="w-full bg-ink-100 rounded-full h-2 mb-2"><div className="bg-teal-500 h-2 rounded-full transition-all duration-300" style={{width: `${(currentIndex / questions.length) * 100}%`}}></div></div>
+                                    <div className="flex justify-between items-center mb-6">
+                                        <p className="text-xs font-bold text-ink-400 uppercase tracking-wide">Câu hỏi {currentIndex + 1} / {questions.length}</p>
+                                        <span className="text-xs font-bold text-teal-600 bg-teal-50 px-2 py-1 rounded border border-teal-100">{questions[currentIndex].category}</span>
+                                    </div>
+                                    <h3 className="text-xl text-ink-900 mb-8 leading-relaxed" dangerouslySetInnerHTML={{__html: questions[currentIndex].text}}></h3>
+                                    <div className="space-y-3">
+                                        {questions[currentIndex].options.map((opt, idx) => {
+                                            let btnClass = "w-full text-left p-4 rounded-xl border-2 font-medium transition-all ";
+                                            if (!answeredState) btnClass += "border-ink-100 hover:border-teal-500 hover:bg-teal-50 text-ink-700";
+                                            else {
+                                                if (idx === questions[currentIndex].answerIdx) btnClass += "border-green-500 bg-green-50 text-green-700";
+                                                else if (idx === answeredState.selectedIdx) btnClass += "border-red-500 bg-red-50 text-red-700";
+                                                else btnClass += "border-ink-100 text-ink-400 opacity-50";
+                                            }
+                                            return <button key={idx} disabled={!!answeredState} onClick={() => handleAnswer(idx)} className={btnClass}><span className={questions[currentIndex].type === 'fill' ? 'font-zh text-lg' : ''}>{opt}</span></button>
+                                        })}
+                                    </div>
+                                    {answeredState && (
+                                        <div className="mt-8 flex justify-end">
+                                            <button onClick={handleNext} className="px-6 py-3 bg-ink-900 text-white rounded-xl font-medium hover:bg-ink-800 transition-colors flex items-center">{currentIndex === questions.length - 1 ? 'Xem kết quả' : 'Tiếp theo'} <Icon name="arrow-right" className="ml-2" /></button>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // --- MAIN APP ---
+        const App = () => {
+            const [sidebarOpen, setSidebarOpen] = useState(false);
+            const [activeSectionId, setActiveSectionId] = useState(database.units[0].lessons[0].sections[0].id);
+            const [learningMode, setLearningMode] = useState('reading');
+            const [searchQuery, setSearchQuery] = useState('');
+            const [quizOpen, setQuizOpen] = useState(false);
+            const [viewingSaved, setViewingSaved] = useState(false);
+
+            // Local Storage States
+            const [savedWords, setSavedWords] = useLocalStorage('hsk_saved_words', []);
+            const [userStats, setUserStats] = useLocalStorage('hsk_user_stats', { testsTaken: 0, totalScore: 0 });
+
+            const toggleSavedWord = useCallback((word) => {
+                setSavedWords(prev => prev.includes(word) ? prev.filter(w => w !== word) : [...prev, word]);
+            }, [setSavedWords]);
+
+            const handleQuizFinish = (score, total) => {
+                setUserStats(prev => ({ testsTaken: prev.testsTaken + 1, totalScore: prev.totalScore + score }));
+            };
+
+            // Derivations
+            const searchResults = useMemo(() => {
+                if (!searchQuery.trim()) return [];
+                const q = searchQuery.toLowerCase().trim();
+                return globalVocab.filter(item => item.word.includes(q) || item.pinyin.toLowerCase().includes(q) || item.meaning_vi.toLowerCase().includes(q));
+            }, [searchQuery]);
+
+            const savedVocabObjects = useMemo(() => globalVocab.filter(v => savedWords.includes(v.word)), [savedWords]);
+
+            let activeSection = null, activeLesson = null, activeUnit = null;
+            database.units.forEach(unit => unit.lessons.forEach(lesson => lesson.sections.forEach(sec => {
+                if (sec.id === activeSectionId) { activeSection = sec; activeLesson = lesson; activeUnit = unit; }
+            })));
+
+            const handleNavClick = (secId) => { setActiveSectionId(secId); setSearchQuery(''); setViewingSaved(false); setSidebarOpen(false); };
+
+            return (
+                <div className={`flex h-screen bg-surface mode-${learningMode}`}>
+                    {sidebarOpen && <div className="fixed inset-0 bg-ink-900/50 z-20 lg:hidden backdrop-blur-sm" onClick={() => setSidebarOpen(false)}></div>}
+
+                    {/* SIDEBAR */}
+                    <aside className={`fixed lg:static inset-y-0 left-0 w-80 bg-white border-r border-ink-200 z-30 transform transition-transform duration-300 flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+                        <div className="h-16 flex items-center justify-between px-6 border-b border-ink-100 shrink-0 bg-white">
+                            <div className="flex items-center"><Icon name="book-bookmark" className="text-teal-600 text-2xl mr-3 weight-fill" /><h1 className="font-bold text-ink-900 text-lg tracking-tight">顶石中文</h1></div>
+                        </div>
+
+                        <div className="p-4 border-b border-ink-100 bg-ink-50 shrink-0">
+                            <div className="relative">
+                                <Icon name="magnifying-glass" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
+                                <input type="text" value={searchQuery} onChange={(e) => {setSearchQuery(e.target.value); setViewingSaved(false);}} placeholder="Tra cứu từ vựng..." className="w-full pl-9 pr-8 py-2.5 bg-white border border-ink-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-ink-900 shadow-sm" />
+                                {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700"><Icon name="x-circle" className="text-lg weight-fill" /></button>}
+                            </div>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto py-4">
+                            {database.units.map(unit => (
+                                <div key={unit.id} className="mb-6">
+                                    <div className="px-6 mb-3 text-xs font-bold text-ink-400 uppercase tracking-wider">{unit.title}</div>
+                                    {unit.lessons.map(lesson => (
+                                        <div key={lesson.id} className="mb-4">
+                                            <div className="px-6 py-2 flex items-start gap-2"><Icon name="folder-open" className="text-ink-400 mt-0.5 text-lg shrink-0 weight-fill" /><h3 className="font-bold text-ink-800 text-sm leading-tight font-zh">{lesson.title}</h3></div>
+                                            <ul className="mt-1 space-y-0.5 relative before:absolute before:left-[1.8rem] before:top-0 before:bottom-0 before:w-px before:bg-ink-100">
+                                                {lesson.sections.map(section => (
+                                                    <li key={section.id} className="relative">
+                                                        <button onClick={() => handleNavClick(section.id)} className={`w-full flex items-center pl-12 pr-6 py-2.5 text-sm transition-all relative ${activeSectionId === section.id && !searchQuery && !viewingSaved ? 'bg-teal-50 text-teal-700 font-semibold' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'}`}>
+                                                            {activeSectionId === section.id && !searchQuery && !viewingSaved && <div className="absolute left-[1.8rem] top-0 bottom-0 w-0.5 bg-teal-500 z-10"></div>}
+                                                            <Icon name={section.icon} className={`text-base mr-3 ${activeSectionId === section.id && !searchQuery && !viewingSaved ? 'text-teal-600 weight-fill' : 'text-ink-400'}`} />
+                                                            <span className="truncate">{section.title}</span>
+                                                        </button>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Gamification & Personalization Bottom Bar */}
+                        <div className="p-4 border-t border-ink-200 bg-ink-50 shrink-0 space-y-3">
+                            <button onClick={() => {setViewingSaved(true); setSearchQuery(''); setActiveSectionId(null); setSidebarOpen(false);}} className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border transition-colors ${viewingSaved ? 'bg-red-50 border-red-200 text-red-700' : 'bg-white border-ink-200 text-ink-700 hover:border-red-200 hover:text-red-600'}`}>
+                                <div className="flex items-center text-sm font-medium"><Icon name="heart" className="mr-2 text-lg weight-fill text-red-400" /> Sổ tay từ vựng</div>
+                                <span className="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">{savedWords.length}</span>
+                            </button>
+                            <div className="flex items-center justify-between px-2 text-xs text-ink-500">
+                                <span><Icon name="medal" className="mr-1 text-amber-500 weight-fill" /> Test: {userStats.testsTaken}</span>
+                                <span>Điểm: {userStats.totalScore}</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    {/* MAIN CONTENT AREA */}
+                    <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-surface">
+                        <header className="h-16 bg-white border-b border-ink-200 flex items-center justify-between px-4 lg:px-8 shrink-0 shadow-sm z-10">
+                            <div className="flex items-center">
+                                <button className="lg:hidden p-2 -ml-2 mr-2 text-ink-600 rounded-md hover:bg-ink-100" onClick={() => setSidebarOpen(true)}><Icon name="list" className="text-2xl" /></button>
+                                {searchQuery ? (
+                                    <div className="text-sm font-medium text-teal-700 flex items-center bg-teal-50 px-3 py-1.5 rounded-md border border-teal-100"><Icon name="magnifying-glass" className="mr-2" /> Kết quả tìm kiếm</div>
+                                ) : viewingSaved ? (
+                                    <div className="text-sm font-medium text-red-700 flex items-center bg-red-50 px-3 py-1.5 rounded-md border border-red-100"><Icon name="heart" className="mr-2 weight-fill" /> Sổ tay của tôi</div>
+                                ) : (
+                                    <div className="hidden sm:flex items-center text-sm text-ink-500 bg-ink-50 px-3 py-1.5 rounded-md border border-ink-100">
+                                        <span className="truncate max-w-[150px] font-medium">{activeUnit?.title.split(' ')[0]}</span><Icon name="caret-right" className="mx-2 text-xs text-ink-400" /><span className="truncate max-w-[200px] text-ink-700 font-zh">{activeLesson?.title.split('：')[0]}</span>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex gap-2">
+                                <div className="flex bg-ink-100/80 p-1 rounded-lg border border-ink-200">
+                                    <button onClick={() => setLearningMode('reading')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'reading' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'}`}>Đọc</button>
+                                    <button onClick={() => setLearningMode('learning')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'learning' ? 'bg-white text-teal-700 shadow-sm border-teal-100' : 'text-ink-500 hover:text-ink-700'}`}>Học</button>
+                                    <button onClick={() => setLearningMode('review')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'review' ? 'bg-white text-amber-600 shadow-sm border-amber-100' : 'text-ink-500 hover:text-ink-700'}`}>Ôn tập</button>
+                                </div>
+                                <button onClick={() => setQuizOpen(true)} className="hidden lg:flex px-4 py-1.5 bg-teal-600 text-white text-sm font-medium rounded-lg hover:bg-teal-700 transition-colors items-center shadow-sm">
+                                    <Icon name="pencil-simple" className="mr-2 text-base" /> Kiểm tra HSK
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 pb-32">
+                            {searchQuery ? (
+                                <div className="max-w-4xl mx-auto">
+                                    <h2 className="text-xl font-bold text-ink-900 mb-6 pb-4 border-b border-ink-200">Tìm thấy <span className="text-teal-600">{searchResults.length}</span> kết quả cho "{searchQuery}"</h2>
+                                    {searchResults.length > 0 ? (
+                                        <div className="space-y-6">{searchResults.map((item, idx) => <WordCard key={idx} item={item} mode={learningMode} isSaved={savedWords.includes(item.word)} onToggleSave={toggleSavedWord} />)}</div>
+                                    ) : (<div className="text-center py-20 text-ink-400"><Icon name="ghost" className="text-6xl mb-4 weight-fill opacity-50 mx-auto" /><p className="text-lg">Không tìm thấy từ vựng.</p></div>)}
+                                </div>
+                            ) : viewingSaved ? (
+                                <div className="max-w-4xl mx-auto">
+                                    <h2 className="text-xl font-bold text-ink-900 mb-6 pb-4 border-b border-ink-200 flex items-center"><Icon name="heart" className="text-red-500 mr-2 weight-fill" /> Từ vựng đã lưu ({savedVocabObjects.length})</h2>
+                                    {savedVocabObjects.length > 0 ? (
+                                        <div className="space-y-6">{savedVocabObjects.map((item, idx) => <WordCard key={idx} item={item} mode={learningMode} isSaved={true} onToggleSave={toggleSavedWord} />)}</div>
+                                    ) : (<div className="text-center py-20 text-ink-400"><Icon name="bookmark-simple" className="text-6xl mb-4 weight-light opacity-50 mx-auto" /><p className="text-lg">Bạn chưa lưu từ vựng nào.</p></div>)}
+                                </div>
+                            ) : (
+                                activeSection ? (
+                                    <SectionView section={activeSection} mode={learningMode} onSearchRequest={setSearchQuery} savedWords={savedWords} toggleSavedWord={toggleSavedWord} />
+                                ) : (<div className="h-full flex items-center justify-center text-ink-400">Chọn một mục từ menu</div>)
+                            )}
+                        </div>
+                    </main>
+
+                    {quizOpen && <QuizModal vocabData={globalVocab} onClose={() => setQuizOpen(false)} updateStats={handleQuizFinish} />}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
